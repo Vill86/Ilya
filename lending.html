@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Илья чинит — ремонт компьютеров и ноутбуков</title>
+<meta name="description" content="Ремонт компьютеров и ноутбуков. Диагностика — 0 ₽, гарантия 90 дней, объясняю человеческим языком. Стаж 7 лет.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Илья чинит — ремонт компьютеров и ноутбуков">
+<meta property="og:description" content="Диагностика — 0 ₽, гарантия 90 дней, объясняю человеческим языком. Стаж 7 лет.">
+<meta property="og:image" content="assets/ilya-portrait.jpg">
+<meta property="og:locale" content="ru_RU">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<script>document.documentElement.className += ' js';</script>
+<style>
+:root{
+  --bg:      oklch(98% 0.004 240);
+  --surface: oklch(100% 0 0);
+  --fg:      oklch(15% 0.02 100);
+  --muted:   oklch(40% 0.02 100);
+  --border:  oklch(15% 0.02 100);
+  --accent:  oklch(60% 0.22 25);
+  --fg-hover:oklch(30% 0.02 100);
+  --font-display:'PT Serif','Iowan Old Style',Georgia,serif;
+  --font-body:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--fg);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--accent);color:#fff;}
+img{display:block;max-width:100%;height:auto;}
+a{color:inherit;}
+button{font-family:inherit;cursor:pointer;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px);}
+section{border-top:2px solid var(--border);scroll-margin-top:84px;}
+
+.skip-link{
+  position:absolute;left:-9999px;top:0;z-index:200;
+  background:var(--fg);color:var(--bg);padding:12px 20px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;
+}
+.skip-link:focus{left:0;}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:2px solid var(--border);
+}
+.header-in{
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  min-height:64px;
+}
+.logo{font-family:var(--font-display);font-weight:700;font-size:26px;letter-spacing:-0.02em;text-decoration:none;white-space:nowrap;}
+.logo em{font-style:italic;}
+.main-nav{display:flex;gap:4px;flex-wrap:wrap;}
+.main-nav a{
+  text-decoration:none;text-transform:uppercase;font-size:12px;letter-spacing:.08em;
+  padding:10px 12px;border:2px solid transparent;
+}
+.main-nav a:hover{background:var(--fg);color:var(--bg);}
+.header-cta{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:transparent;color:var(--fg);text-decoration:none;text-transform:uppercase;
+  font-size:12px;font-weight:700;letter-spacing:.08em;
+  padding:12px 20px;min-height:44px;border:2px solid var(--border);
+}
+.header-cta:hover{background:var(--fg);color:var(--bg);}
+.burger{
+  display:none;width:48px;height:48px;background:transparent;border:2px solid var(--border);
+  flex-direction:column;align-items:center;justify-content:center;gap:5px;
+}
+.burger span{display:block;width:22px;height:2px;background:var(--fg);transition:transform .25s ease,opacity .25s ease;}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0;}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+.mobile-menu{
+  display:none;position:fixed;inset:64px 0 0 0;z-index:99;background:var(--bg);
+  border-top:2px solid var(--border);overflow-y:auto;
+}
+.mobile-menu.open{display:block;animation:mmIn .22s ease;}
+@keyframes mmIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:none;}}
+.mobile-menu nav{display:flex;flex-direction:column;}
+.mobile-menu a{
+  text-decoration:none;font-family:var(--font-display);font-size:34px;letter-spacing:-0.02em;
+  padding:18px clamp(16px,6vw,40px);border-bottom:2px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;min-height:64px;
+}
+.mobile-menu a:hover,.mobile-menu a:focus-visible{background:var(--fg);color:var(--bg);}
+.mobile-menu .mm-num{font-family:var(--font-body);font-size:12px;letter-spacing:.1em;}
+.mobile-menu .mm-foot{padding:28px clamp(16px,6vw,40px);color:var(--muted);font-size:14px;}
+
+/* ---------- hero ---------- */
+.hero-grid{
+  display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:clamp(24px,4vw,56px);
+  padding:clamp(40px,7vh,88px) 0 clamp(32px,5vh,64px);align-items:start;
+}
+.kicker{
+  text-transform:uppercase;font-size:12px;letter-spacing:.12em;color:var(--muted);
+  display:flex;align-items:center;gap:12px;margin-bottom:28px;
+}
+.kicker::before{content:"";width:40px;height:2px;background:var(--fg);flex:none;}
+.hero h1{
+  font-family:var(--font-display);font-weight:700;
+  font-size:clamp(52px,8.5vw,124px);line-height:.96;letter-spacing:-0.03em;
+  margin-bottom:32px;text-wrap:balance;
+}
+.hero h1 em{font-style:italic;color:var(--accent);}
+.hero-sub{max-width:56ch;font-size:15px;color:var(--muted);margin-bottom:36px;}
+.hero-sub strong{color:var(--fg);}
+.btn-row{display:flex;gap:16px;flex-wrap:wrap;align-items:center;}
+.btn-primary{
+  display:inline-flex;align-items:center;justify-content:center;
+  background:var(--fg);color:var(--bg);border:2px solid var(--border);
+  text-decoration:none;text-transform:uppercase;font-weight:700;font-size:13px;letter-spacing:.1em;
+  padding:0 32px;min-height:52px;
+}
+.btn-primary:hover{background:var(--fg-hover);}
+.link-under{
+  color:var(--fg);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;
+  font-size:13px;text-transform:uppercase;letter-spacing:.08em;min-height:44px;display:inline-flex;align-items:center;
+}
+.link-under:hover{text-decoration-color:var(--accent);}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--border);
+  margin-top:clamp(32px,5vh,56px);
+}
+.stat{padding:20px 20px 20px 0;border-right:2px solid var(--border);}
+.stat:last-child{border-right:none;}
+.stat b{display:block;font-family:var(--font-display);font-size:clamp(28px,3.4vw,44px);line-height:1;letter-spacing:-0.02em;}
+.stat span{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);}
+.stat .free{color:var(--accent);}
+
+.hero-photo{position:relative;}
+.photo-frame{border:2px solid var(--border);background:var(--surface);}
+.photo-frame img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:grayscale(100%) contrast(1.05);}
+.photo-caption{
+  border-top:2px solid var(--border);padding:14px 16px;
+  font-size:11px;text-transform:uppercase;letter-spacing:.1em;display:flex;justify-content:space-between;gap:12px;
+}
+.photo-caption i{font-style:normal;color:var(--muted);}
+.hero-note{
+  margin-top:16px;border:2px solid var(--border);padding:16px 18px;font-size:13px;line-height:1.55;
+}
+.hero-note b{display:block;text-transform:uppercase;font-size:11px;letter-spacing:.12em;margin-bottom:6px;}
+
+/* ---------- ticker ---------- */
+.ticker{
+  border-top:2px solid var(--border);border-bottom:2px solid var(--border);
+  overflow:hidden;background:var(--surface);white-space:nowrap;
+}
+.ticker-track{display:inline-flex;animation:ticker 30s linear infinite;}
+.ticker-track span{
+  text-transform:uppercase;font-size:13px;letter-spacing:.14em;padding:12px 0;
+  padding-right:0;
+}
+.ticker-track span::after{content:"·";margin:0 18px;color:inherit;}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ---------- section head ---------- */
+.sec-head{
+  display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;
+  padding:clamp(36px,6vh,72px) 0 clamp(24px,4vh,40px);
+}
+.sec-index{font-size:13px;letter-spacing:.1em;color:var(--muted);}
+.sec-title{
+  font-family:var(--font-display);font-weight:700;
+  font-size:clamp(38px,5.5vw,76px);line-height:1;letter-spacing:-0.03em;
+}
+.sec-note{margin-left:auto;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);}
+
+/* ---------- symptoms ---------- */
+.sym-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-left:2px solid var(--border);border-bottom:2px solid var(--border);margin-bottom:clamp(40px,7vh,80px);}
+.sym-card{
+  border-right:2px solid var(--border);border-top:2px solid var(--border);
+  margin-left:-2px;padding:28px 26px 26px;background:var(--bg);
+  display:flex;flex-direction:column;gap:14px;transition:background .18s ease,color .18s ease;
+}
+.sym-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);transition:color .18s ease;}
+.tag{border:2px solid currentColor;padding:3px 8px;color:inherit;}
+.sym-card h3{font-family:var(--font-display);font-size:27px;line-height:1.1;letter-spacing:-0.02em;font-weight:700;}
+.sym-card p{font-size:13.5px;color:var(--muted);transition:color .18s ease;flex-grow:1;}
+.sym-prognosis{font-size:12px;text-transform:uppercase;letter-spacing:.08em;border-top:2px solid currentColor;padding-top:12px;color:inherit !important;flex-grow:0 !important;}
+.sym-card:hover{background:var(--fg);color:var(--bg);}
+.sym-card:hover p{color:oklch(75% 0.01 100);}
+.sym-card:hover .sym-meta{color:oklch(75% 0.01 100);}
+
+/* ---------- services ---------- */
+.svc-list{border:2px solid var(--border);border-bottom:none;margin-bottom:clamp(40px,7vh,80px);}
+.svc-row{
+  display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:24px;align-items:center;
+  border-bottom:2px solid var(--border);padding:26px clamp(16px,3vw,36px);
+  text-decoration:none;transition:background .18s ease,color .18s ease;
+}
+.svc-num{font-size:13px;letter-spacing:.1em;color:var(--muted);transition:color .18s ease;}
+.svc-row h3{font-family:var(--font-display);font-size:clamp(24px,2.6vw,34px);line-height:1.05;letter-spacing:-0.02em;font-weight:700;}
+.svc-row p{font-size:13px;color:var(--muted);margin-top:6px;max-width:60ch;transition:color .18s ease;}
+.svc-price{
+  font-size:15px;font-weight:700;white-space:nowrap;border:2px solid var(--border);padding:8px 14px;
+  transition:border-color .18s ease,color .18s ease;
+}
+.svc-row:hover{background:var(--fg);color:var(--bg);}
+.svc-row:hover .svc-num{color:oklch(75% 0.01 100);}
+.svc-row:hover p{color:oklch(75% 0.01 100);}
+.svc-row:hover .svc-price{border-color:var(--bg);color:var(--bg);}
+
+/* ---------- protocol ---------- */
+.proto-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:2px solid var(--border);margin-bottom:clamp(40px,7vh,80px);}
+.proto-step{border-right:2px solid var(--border);padding:28px 24px 32px;display:flex;flex-direction:column;gap:14px;min-height:230px;}
+.proto-step:last-child{border-right:none;}
+.proto-step i{font-style:normal;font-family:var(--font-display);font-size:56px;line-height:1;font-weight:700;letter-spacing:-0.03em;}
+.proto-step h3{font-size:13px;text-transform:uppercase;letter-spacing:.1em;}
+.proto-step p{font-size:13px;color:var(--muted);}
+
+/* ---------- prices ---------- */
+.price-list{border:2px solid var(--border);margin-bottom:clamp(40px,7vh,80px);}
+.price-row{
+  display:grid;grid-template-columns:minmax(0,1.4fr) auto minmax(0,1fr);gap:24px;align-items:baseline;
+  border-bottom:2px solid var(--border);padding:22px clamp(16px,3vw,36px);transition:background .18s ease,color .18s ease;
+}
+.price-row:last-child{border-bottom:none;}
+.price-name{font-family:var(--font-display);font-size:clamp(21px,2.2vw,28px);font-weight:700;letter-spacing:-0.02em;}
+.price-val{font-size:17px;font-weight:700;white-space:nowrap;}
+.price-row.free .price-val{color:var(--accent);}
+.price-desc{font-size:12.5px;color:var(--muted);transition:color .18s ease;}
+.price-row:hover{background:var(--fg);color:var(--bg);}
+.price-row:hover .price-desc{color:oklch(75% 0.01 100);}
+.price-row.free:hover .price-val{color:oklch(72% 0.19 25);}
+.price-fine{font-size:12px;color:var(--muted);max-width:70ch;padding-bottom:clamp(8px,2vh,16px);}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr);gap:clamp(28px,4vw,64px);align-items:start;margin-bottom:clamp(40px,7vh,80px);}
+.about-text h3{font-family:var(--font-display);font-size:clamp(26px,3vw,38px);line-height:1.12;letter-spacing:-0.02em;font-weight:700;margin-bottom:20px;text-wrap:balance;}
+.about-text>p{font-size:14.5px;color:var(--muted);margin-bottom:28px;max-width:62ch;}
+.rules{list-style:none;border-top:2px solid var(--border);}
+.rules li{
+  display:grid;grid-template-columns:26px 1fr;gap:14px;align-items:start;
+  border-bottom:2px solid var(--border);padding:16px 0;font-size:13.5px;
+}
+.rules li::before{content:"";width:14px;height:14px;border:2px solid var(--fg);margin-top:4px;}
+.about-quote{
+  border:2px solid var(--border);padding:24px;margin-top:28px;
+  font-family:var(--font-display);font-style:italic;font-size:20px;line-height:1.35;
+}
+
+/* ---------- reviews ---------- */
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-left:2px solid var(--border);border-bottom:2px solid var(--border);margin-bottom:clamp(40px,7vh,80px);}
+.rev-card{border-right:2px solid var(--border);border-top:2px solid var(--border);margin-left:-2px;padding:26px 26px 30px;display:flex;flex-direction:column;gap:18px;background:var(--bg);}
+.rev-meta{display:flex;justify-content:space-between;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);}
+.rev-card blockquote{font-family:var(--font-display);font-size:19px;line-height:1.4;letter-spacing:-0.01em;flex-grow:1;}
+.rev-sign{border-top:2px solid var(--border);padding-top:14px;font-size:12.5px;}
+.rev-sign b{display:block;text-transform:uppercase;letter-spacing:.08em;}
+.rev-sign span{color:var(--muted);font-size:11.5px;}
+
+/* ---------- faq ---------- */
+.faq-list{max-width:900px;margin:0 auto clamp(40px,7vh,80px);border:2px solid var(--border);}
+.faq-item{border-bottom:2px solid var(--border);}
+.faq-item:last-child{border-bottom:none;}
+.faq-q{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;
+  background:transparent;border:none;color:var(--fg);padding:22px clamp(16px,3vw,28px);min-height:64px;
+  font-family:var(--font-body);font-size:15px;font-weight:700;letter-spacing:-0.005em;
+}
+.faq-q:hover{background:var(--fg-hover);color:var(--bg);}
+.faq-icon{flex:none;width:34px;height:34px;border:2px solid currentColor;display:grid;place-items:center;font-weight:400;font-size:20px;line-height:1;transition:transform .25s ease;}
+.faq-q[aria-expanded="true"] .faq-icon{transform:rotate(45deg);}
+.faq-a{overflow:hidden;max-height:0;transition:max-height .3s ease;}
+.faq-a p{padding:0 clamp(16px,3vw,28px) 24px;font-size:13.5px;color:var(--muted);max-width:70ch;}
+
+/* ---------- cta ---------- */
+.cta-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:clamp(28px,4vw,72px);align-items:start;padding-bottom:clamp(48px,8vh,96px);}
+.cta-info h3{font-family:var(--font-display);font-size:clamp(30px,4vw,52px);line-height:1.02;letter-spacing:-0.03em;font-weight:700;margin-bottom:24px;text-wrap:balance;}
+.cta-info>p{font-size:14px;color:var(--muted);max-width:48ch;margin-bottom:32px;}
+.contact-lines{list-style:none;border-top:2px solid var(--border);}
+.contact-lines li{border-bottom:2px solid var(--border);display:flex;justify-content:space-between;gap:16px;padding:14px 0;font-size:13.5px;}
+.contact-lines a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;font-weight:700;}
+.contact-lines a:hover{text-decoration-color:var(--accent);}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.field{display:flex;flex-direction:column;gap:8px;}
+.field-full{grid-column:1 / -1;}
+.field label{font-size:11px;text-transform:uppercase;letter-spacing:.12em;}
+.field input,.field textarea{
+  border:2px solid var(--border);background:var(--surface);color:var(--fg);
+  font-family:var(--font-body);font-size:15px;padding:14px 16px;min-height:52px;border-radius:0;
+}
+.field textarea{resize:vertical;min-height:110px;}
+.field input::placeholder,.field textarea::placeholder{color:oklch(55% 0.02 100);}
+.field input:focus-visible,.field textarea:focus-visible{outline:3px solid var(--accent);outline-offset:0;}
+.field input.err,.field textarea.err{border-color:var(--accent);}
+.err-msg{display:none;font-size:11.5px;color:var(--accent);letter-spacing:.04em;}
+.err-msg.show{display:block;}
+.form-submit{grid-column:1 / -1;display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+.form-fine{font-size:11.5px;color:var(--muted);max-width:44ch;}
+
+/* ---------- footer ---------- */
+.site-footer{border-top:2px solid var(--border);background:var(--surface);}
+.footer-in{padding:clamp(36px,6vh,64px) 0 32px;display:flex;flex-direction:column;gap:32px;}
+.footer-top{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-end;}
+.footer-logo{font-family:var(--font-display);font-weight:700;font-size:clamp(44px,6vw,84px);line-height:.95;letter-spacing:-0.03em;}
+.footer-logo em{font-style:italic;color:var(--accent);}
+.footer-nav{display:flex;gap:24px;flex-wrap:wrap;}
+.footer-nav a{font-size:12px;text-transform:uppercase;letter-spacing:.1em;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;}
+.footer-nav a:hover{text-decoration-color:var(--accent);}
+.footer-bottom{border-top:2px solid var(--border);padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);}
+
+/* ---------- modal ---------- */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:150;background:oklch(15% 0.02 100 / 0.6);
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.modal-backdrop[hidden]{display:none;}
+.modal-backdrop.open{display:flex;}
+.modal-panel{
+  background:var(--bg);border:2px solid var(--border);width:min(520px,100%);
+  position:relative;padding:40px clamp(24px,5vw,44px) 36px;
+}
+.modal-close{
+  position:absolute;top:14px;right:14px;width:44px;height:44px;background:transparent;
+  border:2px solid var(--border);font-size:20px;line-height:1;color:var(--fg);
+}
+.modal-close:hover{background:var(--fg);color:var(--bg);}
+.stamp{
+  display:inline-block;transform:rotate(-6deg);border:3px solid var(--accent);color:var(--accent);
+  font-weight:700;font-size:15px;letter-spacing:.24em;text-transform:uppercase;padding:8px 16px;margin-bottom:24px;
+}
+.modal-panel h3{font-family:var(--font-display);font-size:34px;line-height:1.05;letter-spacing:-0.02em;font-weight:700;margin-bottom:16px;}
+.modal-panel p{font-size:13.5px;color:var(--muted);margin-bottom:12px;max-width:44ch;}
+.modal-panel .modal-id{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);border-top:2px solid var(--border);padding-top:16px;margin-top:24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+
+/* ---------- reveal ---------- */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease;}
+.js .reveal.visible{opacity:1;transform:none;}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  .js .reveal{opacity:1;transform:none;transition:none;}
+  .ticker-track{animation:none;}
+  .faq-a{transition:none;}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-photo{max-width:560px;}
+  .sym-grid{grid-template-columns:repeat(2,1fr);}
+  .rev-grid{grid-template-columns:repeat(2,1fr);}
+  .proto-grid{grid-template-columns:repeat(2,1fr);}
+  .proto-step:nth-child(2){border-right:none;}
+  .proto-step:nth-child(-n+2){border-bottom:2px solid var(--border);}
+  .about-grid{grid-template-columns:1fr;}
+  .about-photo{max-width:620px;order:-1;}
+  .cta-grid{grid-template-columns:1fr;}
+}
+@media (max-width:720px){
+  body{font-size:15px;}
+  section{scroll-margin-top:68px;}
+  .main-nav,.header-cta{display:none;}
+  .burger{display:flex;}
+  .hero-stats{grid-template-columns:repeat(2,1fr);}
+  .stat{border-bottom:2px solid var(--border);padding-right:12px;}
+  .stat:nth-child(even){border-right:none;}
+  .stat:nth-child(n+3){border-bottom:none;}
+  .sym-grid{grid-template-columns:1fr;}
+  .sym-card{margin-left:0;}
+  .rev-grid{grid-template-columns:1fr;}
+  .rev-card{margin-left:0;}
+  .proto-grid{grid-template-columns:1fr;}
+  .proto-step{border-right:none;border-bottom:2px solid var(--border);min-height:0;}
+  .proto-step:last-child{border-bottom:none;}
+  .svc-row{grid-template-columns:44px minmax(0,1fr);row-gap:12px;}
+  .svc-price{grid-column:2;justify-self:start;}
+  .price-row{grid-template-columns:minmax(0,1fr) auto;row-gap:6px;}
+  .price-desc{grid-column:1 / -1;}
+  .form-grid{grid-template-columns:1fr;}
+  .sec-note{display:none;}
+  .footer-top{align-items:flex-start;flex-direction:column;}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">К содержанию</a>
+
+<header class="site-header" data-od-id="site-header">
+  <div class="wrap header-in">
+    <a class="logo" href="#top" data-od-id="logo">ИЛЬЯ <em>чинит</em></a>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a href="#simptomy">Симптомы</a>
+      <a href="#lechenie">Лечение</a>
+      <a href="#protocol">Протокол</a>
+      <a href="#tarify">Цены</a>
+      <a href="#anamnez">Об Илье</a>
+      <a href="#zaklyucheniya">Заключения</a>
+      <a href="#voprosy">Вопросы</a>
+    </nav>
+    <div style="display:flex;gap:12px;align-items:center;">
+      <a class="header-cta" href="#gospitalizaciya" data-od-id="header-cta-btn">Записаться</a>
+      <button class="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu" data-od-id="burger-btn">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" data-od-id="mobile-menu">
+  <nav aria-label="Мобильная навигация">
+    <a href="#simptomy"><span>Симптомы</span><span class="mm-num">/02</span></a>
+    <a href="#lechenie"><span>Лечение</span><span class="mm-num">/03</span></a>
+    <a href="#protocol"><span>Протокол</span><span class="mm-num">/04</span></a>
+    <a href="#tarify"><span>Цены</span><span class="mm-num">/05</span></a>
+    <a href="#anamnez"><span>Об Илье</span><span class="mm-num">/06</span></a>
+    <a href="#zaklyucheniya"><span>Заключения</span><span class="mm-num">/07</span></a>
+    <a href="#voprosy"><span>Вопросы</span><span class="mm-num">/08</span></a>
+    <a href="#gospitalizaciya"><span>Записаться</span><span class="mm-num">/09</span></a>
+  </nav>
+  <p class="mm-foot">Пн–Сб, 10:00–20:00 · +7 (900) 000-00-00</p>
+</div>
+
+<main id="main">
+
+  <!-- 01 ПРИЁМ -->
+  <section id="top" data-od-id="section-hero" style="border-top:none;">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero">
+          <p class="kicker reveal">Сервисная карта № 2026-IL · приём ведёт мастер Илья</p>
+          <h1 class="reveal" data-od-id="hero-title">Чиню то, что «само <em>сломалось</em>»</h1>
+          <p class="hero-sub reveal">Ремонт компьютеров и ноутбуков в мастерской и с выездом. Стаж — 7 лет.
+            <strong>Диагностика — 0 ₽.</strong> Осуждение владельца — тоже бесплатно, но его не будет: техника ломается у всех.</p>
+          <div class="btn-row reveal" data-od-id="hero-actions">
+            <a class="btn-primary" href="#gospitalizaciya" data-od-id="hero-cta-main">Записаться на приём</a>
+            <a class="link-under" href="#tarify" data-od-id="hero-cta-secondary">Сначала посмотреть цены</a>
+          </div>
+          <div class="hero-stats reveal" data-od-id="hero-stats">
+            <div class="stat"><b>7 лет</b><span>стажа практики</span></div>
+            <div class="stat"><b>&asymp;1400</b><span>вылеченной техники</span></div>
+            <div class="stat"><b>90 дней</b><span>гарантии на работы</span></div>
+            <div class="stat"><b class="free">0 ₽</b><span>диагностика</span></div>
+          </div>
+        </div>
+        <aside class="hero-photo reveal" data-od-id="hero-photo">
+          <figure class="photo-frame">
+            <img src="assets/ilya-portrait.jpg" alt="Мастер Илья за работой в мастерской">
+            <figcaption class="photo-caption"><span>Илья · ведущий специалист</span><i>стаж 7 лет</i></figcaption>
+          </figure>
+          <p class="hero-note"><b>Приёмное отделение</b>Пациенты поступают с надеждой. Выписываются — с гарантией и памяткой, как не возвращаться раньше чем через год.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" data-od-id="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Греется</span><span>Шумит как вертолёт</span><span>Тормозит</span><span>Не включается</span><span>Синий экран</span><span>Разлил кофе</span><span>Всё пропало</span><span>Само сломалось</span>
+      <span>Греется</span><span>Шумит как вертолёт</span><span>Тормозит</span><span>Не включается</span><span>Синий экран</span><span>Разлил кофе</span><span>Всё пропало</span><span>Само сломалось</span>
+    </div>
+  </div>
+
+  <!-- 02 СИМПТОМЫ -->
+  <section id="simptomy" data-od-id="section-symptoms">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-index">(02)</span>
+        <h2 class="sec-title">Симптомы</h2>
+        <span class="sec-note">с чем поступают чаще всего</span>
+      </div>
+      <div class="sym-grid">
+        <article class="sym-card reveal" data-od-id="symptom-overheat">
+          <div class="sym-meta"><span>Сл. № 01</span><span class="tag">Острое</span></div>
+          <h3>Греется как утюг</h3>
+          <p>Вентилятор уже молится о лучшем. Внутри — пыль образца 2019 года и термопаста, которая давно стала памятником самой себе.</p>
+          <p class="sym-prognosis">Прогноз: лечится за час</p>
+        </article>
+        <article class="sym-card reveal" data-od-id="symptom-slow">
+          <div class="sym-meta"><span>Сл. № 02</span><span class="tag">Хроническое</span></div>
+          <h3>Тормозит, хотя «ничего не делал»</h3>
+          <p>47 вкладок, два антивируса и тулбар из 2014-го дружат против вас. Мы не осуждаем. Мы аккуратно удаляем.</p>
+          <p class="sym-prognosis">Прогноз: стабильная ремиссия</p>
+        </article>
+        <article class="sym-card reveal" data-od-id="symptom-dead">
+          <div class="sym-meta"><span>Сл. № 03</span><span class="tag">Неотложное</span></div>
+          <h3>Не включается совсем</h3>
+          <p>Или включается, но экран мёртв. Разница между этими диагнозами есть — и она сильно влияет на счёт.</p>
+          <p class="sym-prognosis">Прогноз: после осмотра</p>
+        </article>
+        <article class="sym-card reveal" data-od-id="symptom-coffee">
+          <div class="sym-meta"><span>Сл. № 04</span><span class="tag">Острое</span></div>
+          <h3>Разлил кофе. Или чай</h3>
+          <p>Нам можно признаться — мы слышали даже про борщ. Главное: выключить и принести как можно раньше, пока жидкость не проржавела контакты.</p>
+          <p class="sym-prognosis">Прогноз: зависит от скорости</p>
+        </article>
+        <article class="sym-card reveal" data-od-id="symptom-bsod">
+          <div class="sym-meta"><span>Сл. № 05</span><span class="tag">Регулярное</span></div>
+          <h3>Синий экран с грустным смайликом</h3>
+          <p>Windows пытается быть милым, но код ошибки всё-таки про железо или драйвер. Найдём, кто именно грустит.</p>
+          <p class="sym-prognosis">Прогноз: благоприятный</p>
+        </article>
+        <article class="sym-card reveal" data-od-id="symptom-data">
+          <div class="sym-meta"><span>Сл. № 06</span><span class="tag">Неотложное</span></div>
+          <h3>Данные пропали</h3>
+          <p>Фото свадьбы, дипломная, договоры — чаще всего они живы, просто молчат. Достаём даже оттуда, где «всё кончено».</p>
+          <p class="sym-prognosis">Прогноз: обычно спасаем</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 ЛЕЧЕНИЕ -->
+  <section id="lechenie" data-od-id="section-services">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-index">(03)</span>
+        <h2 class="sec-title">Лечение</h2>
+        <span class="sec-note">направления работы мастера</span>
+      </div>
+      <div class="svc-list">
+        <a class="svc-row reveal" href="#gospitalizaciya" data-od-id="service-laptops">
+          <span class="svc-num">01</span>
+          <div><h3>Ноутбуки</h3><p>Перегрев, разъёмы, матрицы, клавиатуры, корпуса после залитий. От ультрабука до игрового кирпича.</p></div>
+          <span class="svc-price">от 2 500 ₽</span>
+        </a>
+        <a class="svc-row reveal" href="#gospitalizaciya" data-od-id="service-pc">
+          <span class="svc-num">02</span>
+          <div><h3>Стационарные ПК</h3><p>Диагностика, чистка, сборка и апгрейд. Соберу так, чтобы следующий визит был только на чай.</p></div>
+          <span class="svc-price">от 1 500 ₽</span>
+        </a>
+        <a class="svc-row reveal" href="#gospitalizaciya" data-od-id="service-data">
+          <span class="svc-num">03</span>
+          <div><h3>Восстановление данных</h3><p>HDD, SSD, флешки, карты памяти. «Удалил» — не значит «потерял». Читаю носители вслух, если попросите.</p></div>
+          <span class="svc-price">от 3 000 ₽</span>
+        </a>
+        <a class="svc-row reveal" href="#gospitalizaciya" data-od-id="service-clean">
+          <span class="svc-num">04</span>
+          <div><h3>Чистка и профилактика</h3><p>Замена термопасты, пыль из глубин, смазка вентиляторов. Техника выдыхает — вы перестаёте слушать её вой.</p></div>
+          <span class="svc-price">от 2 000 ₽</span>
+        </a>
+        <a class="svc-row reveal" href="#gospitalizaciya" data-od-id="service-software">
+          <span class="svc-num">05</span>
+          <div><h3>Windows и софт</h3><p>Установка, настройка, лечение после «оптимизаторов» и «ускорителей» из интернета. Да, такое надо было сразу ко мне.</p></div>
+          <span class="svc-price">от 1 200 ₽</span>
+        </a>
+        <a class="svc-row reveal" href="#gospitalizaciya" data-od-id="service-upgrade">
+          <span class="svc-num">06</span>
+          <div><h3>Апгрейд</h3><p>SSD и память без переплат за маркетинг. Скажу честно, когда апгрейд не имеет смысла, — это тоже экономия.</p></div>
+          <span class="svc-price">от 1 500 ₽</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 ПРОТОКОЛ -->
+  <section id="protocol" data-od-id="section-protocol">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-index">(04)</span>
+        <h2 class="sec-title">Протокол</h2>
+        <span class="sec-note">как проходит лечение</span>
+      </div>
+      <div class="proto-grid">
+        <div class="proto-step reveal" data-od-id="step-1">
+          <i>01</i>
+          <h3>Заявка</h3>
+          <p>Пишете или звоните, описываете симптомы своими словами. Перевод с человеческого на технический — бесплатно.</p>
+        </div>
+        <div class="proto-step reveal" data-od-id="step-2">
+          <i>02</i>
+          <h3>Приём и диагноз</h3>
+          <p>Смотрю, называю цену до начала работ. Диагностика — 0 ₽, даже если дальше чинить не будете.</p>
+        </div>
+        <div class="proto-step reveal" data-od-id="step-3">
+          <i>03</i>
+          <h3>Лечение</h3>
+          <p>Ремонтирую. Если попутно найду ещё что-то — сначала позвоню, а не припишу к счёту молча.</p>
+        </div>
+        <div class="proto-step reveal" data-od-id="step-4">
+          <i>04</i>
+          <h3>Выписка</h3>
+          <p>Отдаю технику, гарантию на 90 дней и короткую памятку, чтобы вы не вернулись через месяц.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 ТАРИФЫ -->
+  <section id="tarify" data-od-id="section-prices">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-index">(05)</span>
+        <h2 class="sec-title">Тарифы</h2>
+        <span class="sec-note">цена — после диагноза, не после ремонта</span>
+      </div>
+      <div class="price-list">
+        <div class="price-row free reveal" data-od-id="price-diag">
+          <span class="price-name">Диагностика</span>
+          <span class="price-val">0 ₽</span>
+          <span class="price-desc">Да, действительно ноль. Даже если решите забрать технику и больше не приходить.</span>
+        </div>
+        <div class="price-row reveal" data-od-id="price-clean">
+          <span class="price-name">Профилактика и чистка</span>
+          <span class="price-val">от 2 000 ₽</span>
+          <span class="price-desc">Термопаста, пыль, вентиляторы. Дышим пылью строго в сторону от клиента.</span>
+        </div>
+        <div class="price-row reveal" data-od-id="price-repair">
+          <span class="price-name">Ремонт ноутбуков и ПК</span>
+          <span class="price-val">от 2 500 ₽</span>
+          <span class="price-desc">Смета — до начала работ. Попутные находки обсуждаются голосом, а не появляются в счёте.</span>
+        </div>
+        <div class="price-row reveal" data-od-id="price-data">
+          <span class="price-name">Восстановление данных</span>
+          <span class="price-val">от 3 000 ₽</span>
+          <span class="price-desc">Если данные не восстановлены — платите только за работу по носителю, не за результат.</span>
+        </div>
+        <div class="price-row reveal" data-od-id="price-urgent">
+          <span class="price-name">Срочность / выезд</span>
+          <span class="price-val">от 1 000 ₽</span>
+          <span class="price-desc">Когда горит — почти в прямом смысле. Приеду быстрее, чем остынет чай.</span>
+        </div>
+      </div>
+      <p class="price-fine reveal">Цены указаны за работу мастера. Комплектующие считаются отдельно и всегда согласуются заранее. Оплата после того, как вы убедились, что всё работает.</p>
+    </div>
+  </section>
+
+  <!-- 06 АНАМНЕЗ -->
+  <section id="anamnez" data-od-id="section-about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-index">(06)</span>
+        <h2 class="sec-title">Анамнез</h2>
+        <span class="sec-note">история болезни мастера</span>
+      </div>
+      <div class="about-grid">
+        <aside class="about-photo reveal" data-od-id="about-photo">
+          <figure class="photo-frame">
+            <img src="assets/ilya-work.jpg" alt="Рабочее место мастера: ноутбук в разобранном виде">
+            <figcaption class="photo-caption"><span>Операционная</span><i>за кадром: ещё один спасённый ноутбук</i></figcaption>
+          </figure>
+        </aside>
+        <div class="about-text reveal">
+          <h3>Семь лет я слушаю жалобы техники. Она жаловалась реже, чем владельцы.</h3>
+          <p>Начинал с ноутбуков друзей и соседей, вырос в полноценную мастерскую. За спиной — около тысячи четырёхсот пациентов: от нетбуков бабушек до рабочих станций монтажёров. Работаю один, без менеджеров и «инженеров», которые передают ваш ноутбук куда-то налево.</p>
+          <ul class="rules">
+            <li data-od-id="rule-price">Называю цену до начала работ. После — только если нашёл ещё болезнь, и сначала звоню.</li>
+            <li data-od-id="rule-honest">Не пугаю словом «материнская плата», если хватает чистки за две тысячи.</li>
+            <li data-od-id="rule-human">Объясняю, что случилось, человеческим языком. Со схемами — если попросите.</li>
+            <li data-od-id="rule-warranty">Гарантия 90 дней. Если та же неисправность вернулась — чиню бесплатно и извиняюсь первый.</li>
+          </ul>
+          <blockquote class="about-quote">«Техника ломается у всех. Постыдно не поломать — постыдно отдать её "мастеру" из объявления на столбе».</blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 ЗАКЛЮЧЕНИЯ -->
+  <section id="zaklyucheniya" data-od-id="section-reviews">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-index">(07)</span>
+        <h2 class="sec-title">Заключения</h2>
+        <span class="sec-note">что говорят выписанные</span>
+      </div>
+      <div class="rev-grid">
+        <article class="rev-card reveal" data-od-id="review-marina">
+          <div class="rev-meta"><span>Вып. № 214</span><span>Ноутбук ASUS</span></div>
+          <blockquote>«Принесла ноутбук, который "уже ничего нельзя сделать". Забрала через день: работает тише, чем новым был. Ещё и объяснили, почему он грелся, чтобы я больше так не делала».</blockquote>
+          <div class="rev-sign"><b>Марина К.</b><span>диагноз: перегрев · исход: полное выздоровление</span></div>
+        </article>
+        <article class="rev-card reveal" data-od-id="review-dmitry">
+          <div class="rev-meta"><span>Вып. № 187</span><span>ПК под монтаж</span></div>
+          <blockquote>«Собрал рабочую станцию. Смету назвал до старта — итог совпал рубль в рубль. Специально проверял, так вообще бывает с ремонтом?»</blockquote>
+          <div class="rev-sign"><b>Дмитрий В.</b><span>диагноз: хаос в сборке · исход: стабильная работа</span></div>
+        </article>
+        <article class="rev-card reveal" data-od-id="review-olga">
+          <div class="rev-meta"><span>Вып. № 239</span><span>HDD + флешка</span></div>
+          <blockquote>«Восстановил фотографии с умершего диска — вся семейная хроника за двенадцать лет была там. Спасибо. Без пафоса, просто спасибо».</blockquote>
+          <div class="rev-sign"><b>Ольга и Сергей</b><span>диагноз: клиническая смерть диска · исход: реанимация удалась</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 ВОПРОСЫ -->
+  <section id="voprosy" data-od-id="section-faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-index">(08)</span>
+        <h2 class="sec-title">Вопросы</h2>
+        <span class="sec-note">задают на приёме постоянно</span>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item" data-od-id="faq-1">
+          <button class="faq-q" aria-expanded="false"><span>Диагностика правда бесплатная?</span><span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>Да. Приносите технику, я смотрю и говорю, что случилось и сколько стоит лечение. Ноль рублей, независимо от решения — ремонтироваться у меня или просто забрать и думать.</p></div>
+        </div>
+        <div class="faq-item" data-od-id="faq-2">
+          <button class="faq-q" aria-expanded="false"><span>Сколько времени занимает ремонт?</span><span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>Большинство случаев — один–два дня. Залития и редкие комплектующие — дольше: предупреждаю сразу, а не на пятый день «ещё чуть-чуть».</p></div>
+        </div>
+        <div class="faq-item" data-od-id="faq-3">
+          <button class="faq-q" aria-expanded="false"><span>Какая гарантия?</span><span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>90 дней на выполненные работы. Если та же неисправность вернулась в этот срок — исправляю бесплатно. Такой случай у меня был один, и он до сих пор мне снится.</p></div>
+        </div>
+        <div class="faq-item" data-od-id="faq-4">
+          <button class="faq-q" aria-expanded="false"><span>Утопил ноутбук. Что делать до визита?</span><span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>Выключить и не включать. Не сушить феном и на батарее отопления, не заряжать, не «проверять, работает ли». Каждая попытка запуска снижает шансы и растёт в цене. Просто несите.</p></div>
+        </div>
+        <div class="faq-item" data-od-id="faq-5">
+          <button class="faq-q" aria-expanded="false"><span>А мои данные никто не посмотрит?</span><span class="faq-icon" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>Нет. Мне нужны файлы системы, а не ваши переписки. Если хотите — покажу, как поставить пароль на папки, чтобы спокойно жить дальше.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 ГОСПИТАЛИЗАЦИЯ -->
+  <section id="gospitalizaciya" data-od-id="section-cta">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-index">(09)</span>
+        <h2 class="sec-title">Госпитализация</h2>
+        <span class="sec-note">перезвоню в течение часа</span>
+      </div>
+      <div class="cta-grid">
+        <div class="cta-info reveal">
+          <h3>Опишите симптомы — остальное сделаю я</h3>
+          <p>Форма ни к чему не обязывает: сначала разговор и диагноз, потом вы решаете. Технику пока не разбирайте самостоятельно — поверьте, хуже будет.</p>
+          <ul class="contact-lines">
+            <li data-od-id="contact-phone"><span>Телефон</span><a href="tel:+79000000000">+7 (900) 000-00-00</a></li>
+            <li data-od-id="contact-tg"><span>Telegram</span><a href="https://t.me/ilyachinit">@ilyachinit</a></li>
+            <li data-od-id="contact-hours"><span>Приём</span><span>Пн–Сб, 10:00–20:00</span></li>
+          </ul>
+        </div>
+        <form class="form-grid reveal" id="admissionForm" novalidate data-od-id="admission-form">
+          <div class="field">
+            <label for="fName">Ваше имя *</label>
+            <input type="text" id="fName" name="name" placeholder="Как к вам обращаться" autocomplete="name" required>
+            <span class="err-msg" data-for="fName">Подпишите карту, пожалуйста: имя обязательно</span>
+          </div>
+          <div class="field">
+            <label for="fPhone">Телефон *</label>
+            <input type="tel" id="fPhone" name="phone" placeholder="+7 ___ ___-__-__" autocomplete="tel" required>
+            <span class="err-msg" data-for="fPhone">Без телефона некому перезвонить</span>
+          </div>
+          <div class="field field-full">
+            <label for="fSymptoms">Что случилось? *</label>
+            <textarea id="fSymptoms" name="symptoms" placeholder="Например: ноутбук греется, шумит и стесняется признаться, сколько ему лет" required></textarea>
+            <span class="err-msg" data-for="fSymptoms">Хотя бы один симптом — иначе ставить диагноз нечего</span>
+          </div>
+          <div class="form-submit">
+            <button type="submit" class="btn-primary" data-od-id="form-submit-btn">Записать на приём</button>
+            <p class="form-fine">Отправляя форму, вы соглашаетесь только на то, что я перезвоню. Никаких рассылок и звонков «по акции».</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" data-od-id="site-footer">
+  <div class="wrap footer-in">
+    <div class="footer-top">
+      <p class="footer-logo">ИЛЬЯ<br><em>чинит</em></p>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="#simptomy">Симптомы</a>
+        <a href="#lechenie">Лечение</a>
+        <a href="#protocol">Протокол</a>
+        <a href="#tarify">Цены</a>
+        <a href="#anamnez">Об Илье</a>
+        <a href="#zaklyucheniya">Заключения</a>
+        <a href="#voprosy">Вопросы</a>
+        <a href="#gospitalizaciya">Записаться</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Мастерская Ильи · ремонт компьютеров и ноутбуков</span>
+      <span>Случаев «я ничего не нажимал, оно само» с начала года: много</span>
+    </div>
+  </div>
+</footer>
+
+<!-- модалка успеха -->
+<div class="modal-backdrop" id="successModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden data-od-id="success-modal">
+  <div class="modal-panel">
+    <button class="modal-close" id="modalClose" aria-label="Закрыть окно">×</button>
+    <span class="stamp">Принято</span>
+    <h3 id="modalTitle">Карта пациента заведена</h3>
+    <p>Заявка зарегистрирована. Перезвоню в течение часа в рабочее время — с этого момента можете не разговаривать с ноутбуком уговорами.</p>
+    <p>Технику пока не разбирайте. Серьёзно: каждый открученный винт усложняет диагноз.</p>
+    <div class="modal-id"><span id="ticketNumber">Карта № 2026-IL-000</span><span>Статус: ожидает приёма</span></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var d = document;
+  function $(sel, ctx){ return (ctx || d).querySelector(sel); }
+  function $all(sel, ctx){ return Array.prototype.slice.call((ctx || d).querySelectorAll(sel)); }
+
+  /* год в футере */
+  $('#year').textContent = new Date().getFullYear();
+
+  /* мобильное меню */
+  var burger = $('.burger'), mobileMenu = $('#mobileMenu');
+  function closeMenu(){
+    burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', 'Открыть меню');
+    mobileMenu.classList.remove('open');
+    d.body.style.overflow = '';
+  }
+  burger.addEventListener('click', function(){
+    var open = burger.getAttribute('aria-expanded') === 'true';
+    if(open){ closeMenu(); }
+    else{
+      burger.setAttribute('aria-expanded', 'true');
+      burger.setAttribute('aria-label', 'Закрыть меню');
+      mobileMenu.classList.add('open');
+      d.body.style.overflow = 'hidden';
+    }
+  });
+  $all('a', mobileMenu).forEach(function(a){ a.addEventListener('click', closeMenu); });
+
+  /* появление секций */
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    $all('.reveal').forEach(function(el, i){
+      el.style.transitionDelay = ((i % 4) * 60) + 'ms';
+      io.observe(el);
+    });
+  } else {
+    $all('.reveal').forEach(function(el){ el.classList.add('visible'); });
+  }
+
+  /* аккордеон FAQ */
+  $all('.faq-item').forEach(function(item){
+    var q = $('.faq-q', item), a = $('.faq-a', item);
+    q.addEventListener('click', function(){
+      var open = q.getAttribute('aria-expanded') === 'true';
+      /* закрываем остальные */
+      $all('.faq-item').forEach(function(other){
+        var oq = $('.faq-q', other), oa = $('.faq-a', other);
+        if(other !== item && oq.getAttribute('aria-expanded') === 'true'){
+          oq.setAttribute('aria-expanded', 'false');
+          oa.style.maxHeight = '0px';
+        }
+      });
+      q.setAttribute('aria-expanded', String(!open));
+      a.style.maxHeight = open ? '0px' : a.scrollHeight + 'px';
+    });
+  });
+
+  /* модалка */
+  var modal = $('#successModal'), closeBtn = $('#modalClose');
+  var lastFocused = null;
+  function openModal(ticket){
+    $('#ticketNumber').textContent = ticket;
+    lastFocused = d.activeElement;
+    modal.hidden = false;
+    modal.classList.add('open');
+    d.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  }
+  function closeModal(){
+    modal.classList.remove('open');
+    modal.hidden = true;
+    d.body.style.overflow = '';
+    if(lastFocused && lastFocused.focus) lastFocused.focus();
+  }
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  d.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      if(modal.classList.contains('open')) closeModal();
+      if(burger.getAttribute('aria-expanded') === 'true') closeMenu();
+    }
+  });
+
+  /* форма — заглушка отправки */
+  var form = $('#admissionForm');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var valid = true;
+    ['fName', 'fPhone', 'fSymptoms'].forEach(function(id){
+      var input = $('#' + id), msg = $('.err-msg[data-for="' + id + '"]');
+      var bad = !input.value.trim() || (id === 'fPhone' && input.value.replace(/\D/g, '').length < 10);
+      input.classList.toggle('err', bad);
+      if(msg) msg.classList.toggle('show', bad);
+      if(bad) valid = false;
+    });
+    if(!valid) return;
+    var now = new Date();
+    var num = 'Карта № 2026-IL-' + String(now.getHours()) + String(now.getMinutes()) +
+              String(Math.floor(Math.random() * 90) + 10);
+    openModal(num);
+    form.reset();
+  });
+  /* снимаем ошибку при вводе */
+  $all('#admissionForm input, #admissionForm textarea').forEach(function(input){
+    input.addEventListener('input', function(){
+      input.classList.remove('err');
+      var msg = $('.err-msg[data-for="' + input.id + '"]');
+      if(msg) msg.classList.remove('show');
+    });
+  });
+})();
+</script>
+</body>
+</html>
